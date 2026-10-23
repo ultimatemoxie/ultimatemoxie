@@ -11,6 +11,7 @@ export function VideoProjectCard({ project, index }: { project: VideoProject; in
   const reduced = useReducedMotion();
   const [playing, setPlaying] = useState(false);
   const [loadFailed, setLoadFailed] = useState(false);
+  const detailHref = project.detailHref ?? `/video/${project.slug}`;
   return (
     <article className="video-project">
       {playing && !loadFailed ? (
@@ -35,10 +36,10 @@ export function VideoProjectCard({ project, index }: { project: VideoProject; in
         </motion.button>
       )}
       <div className="project-info">
-        <div><span className="eyebrow">{project.category}</span><h2><Link href={`/video/${project.slug}`}>{project.title}</Link></h2></div>
-        <p>{project.description}</p>
+        <div><span className="eyebrow">{project.category}</span><h2><Link href={detailHref}>{project.title}</Link></h2></div>
+        <p>{project.hook ?? project.description}</p>
         <dl><div><dt>Role</dt><dd>{project.role}</dd></div><div><dt>Tools</dt><dd>{project.tools.join(" · ")}</dd></div></dl>
-        <Link className="text-link" href={`/video/${project.slug}`}>View project <ArrowUpRight /></Link>
+        <Link className="text-link" href={detailHref}>View project <ArrowUpRight /></Link>
       </div>
     </article>
   );

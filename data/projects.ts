@@ -10,9 +10,39 @@ export type VideoProject = {
   thumbnailAlt: string;
   videoSrc: string;
   tone: "ember" | "amber" | "burnt";
+  detailHref?: `/${string}`;
+  hook?: string;
 };
 
 export const videoProjects: VideoProject[] = [
+  {
+    title: "Dance to My Code",
+    slug: "dance-to-my-code",
+    category: "AI FILM · ROMANCE / DRAMA",
+    description: "A romantic-drama series trailer shaped into a coherent cinematic story across Andalusian landscapes, flamenco performance and an AI motion-capture world.",
+    role: "AI Film Director, AI Video Creator, Editor, Sound Designer, Voice Director, and Post-Production Artist.",
+    tools: ["Seedance Pro", "AI image generation", "AI voice tools", "CapCut"],
+    thumbnail: "/images/projects/dance-to-my-code/poster.jpg",
+    thumbnailAlt: "Dance to My Code cinematic AI romantic drama trailer",
+    videoSrc: "/videos/dance-to-my-code.mp4",
+    tone: "amber",
+    detailHref: "/projects/dance-to-my-code",
+    hook: "When logic meets passion, not everything can be calculated.",
+  },
+  {
+    title: "The Wrath Trilogy",
+    slug: "the-wrath-trilogy",
+    category: "AI BOOK TRAILER · POST-APOCALYPTIC",
+    description: "A film-style trailer translating a post-apocalyptic trilogy, supplied character material and creature and vehicle references into one grounded survival narrative.",
+    role: "AI Trailer Director, Visual Storyteller, AI Video Creator, Editor, Sound Designer, and Post-Production Artist.",
+    tools: ["AI image generation", "AI video tools", "AI voice tools", "CapCut"],
+    thumbnail: "/images/projects/the-wrath-trilogy/poster.jpg",
+    thumbnailAlt: "The Wrath Trilogy cinematic post-apocalyptic AI book trailer",
+    videoSrc: "/videos/the-wrath-trilogy.mp4",
+    tone: "burnt",
+    detailHref: "/projects/the-wrath-trilogy",
+    hook: "Two survivors. A collapsing world. And something far worse than the people hunting them.",
+  },
   {
     title: "NESCAFÉ Cinematic Spec Commercial",
     slug: "nescafe-spec-commercial",
@@ -173,6 +203,32 @@ export const featuredWork: FeaturedProject[] = [
     role: "Conversion Strategy · Funnel Architecture · Analytics · Automation · Creative Direction",
     status: "Ongoing Commercial Growth Pilot",
     proof: "100M+ video views · 150K followers",
+    ctaLabel: "View Case Study →",
+  },
+  {
+    title: "Dance to My Code",
+    category: "AI Film · Romance / Drama",
+    kind: "video",
+    tone: "amber",
+    href: "/projects/dance-to-my-code",
+    mediaType: "video",
+    thumbnail: "/images/projects/dance-to-my-code/poster.jpg",
+    thumbnailAlt: "Dance to My Code cinematic AI romantic drama trailer",
+    videoSrc: "/videos/dance-to-my-code.mp4",
+    description: "When logic meets passion, not everything can be calculated.",
+    ctaLabel: "View Case Study →",
+  },
+  {
+    title: "The Wrath Trilogy",
+    category: "AI Book Trailer · Post-Apocalyptic",
+    kind: "video",
+    tone: "dark",
+    href: "/projects/the-wrath-trilogy",
+    mediaType: "video",
+    thumbnail: "/images/projects/the-wrath-trilogy/poster.jpg",
+    thumbnailAlt: "The Wrath Trilogy cinematic post-apocalyptic AI book trailer",
+    videoSrc: "/videos/the-wrath-trilogy.mp4",
+    description: "Two survivors. A collapsing world. And something far worse than the people hunting them.",
     ctaLabel: "View Case Study →",
   },
   { title: "NESCAFÉ Spec Commercial", category: "AI Video / Commercial", kind: "video", tone: "ember", href: "/video/nescafe-spec-commercial", mediaType: "video", thumbnail: "/images/projects/nescafe-spec-thumbnail.png", thumbnailAlt: "NESCAFÉ cinematic AI spec commercial by Ultimate Moxie", videoSrc: "/videos/nescafe-spec-commercial.mp4" },

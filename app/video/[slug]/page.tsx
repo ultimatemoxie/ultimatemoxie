@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { videoProjects } from "@/data/projects";
 import { Reveal } from "@/components/reveal";
@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   const { slug } = await params;
   const project = videoProjects.find((item) => item.slug === slug);
   return project ? createPageMetadata({
-    path: `/video/${project.slug}`,
+    path: project.detailHref ?? `/video/${project.slug}`,
     title: `${project.title} | Ultimate Moxie`,
     description: project.description,
   }) : {};
@@ -27,6 +27,7 @@ export default async function VideoProjectPage({ params }: ProjectPageProps) {
   const index = videoProjects.findIndex((item) => item.slug === slug);
   if (index < 0) notFound();
   const project = videoProjects[index];
+  if (project.detailHref) redirect(project.detailHref);
   const nextProject = videoProjects[(index + 1) % videoProjects.length];
 
   return (

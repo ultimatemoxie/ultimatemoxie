@@ -12,8 +12,17 @@ export const metadata: Metadata = createPageMetadata({
 });
 
 export default function VideoPage() {
+  const clientNotes = [
+    { name: "Duane Roquemore", location: "United States", note: undefined, quote: "The value for this project was exceptional. I now have an amazing book trailer at a great price to use for my trilogy. I would highly recommend this vendor for your AI book trailer needs!" },
+    { name: "Client", location: "Canada", note: "Ongoing collaboration", quote: "Working with Abraham has been such a great experience! 💗 He’s talented, creative, patient, and really puts his heart into his work. He listened to all my ideas, paid attention to the little details, and went above and beyond to bring my vision for Dance to My Code to life. What I appreciate most is…" },
+    { name: "sterling_code", location: "United Kingdom", note: "Ongoing collaboration", quote: "Great experience working together. I really liked that we tested the idea first before jumping into the full project. The communication was easy, the seller understood the direction quickly, and the final result came out much better than I expected. Definitely looking forward to working on the full video next." },
+  ];
   return <>
     <PageHero index="01" eyebrow="AI VIDEO + CREATIVE" title={<>Stories don&apos;t need<br />bigger budgets.<br /><em>They need better ideas.</em></>} copy="AI video production for cinematic commercials, music videos and short films—combining prompt design, image-to-video, editing, visual storytelling and sound design with Veo and Kling." />
-    <section className="projects-list shell"><div className="list-heading"><span className="eyebrow">SELECTED FILMS</span><span className="eyebrow">03 PROJECTS</span></div>{videoProjects.map((project, i) => <Reveal key={project.slug}><VideoProjectCard project={project} index={i} /></Reveal>)}</section>
+    <section className="projects-list shell"><div className="list-heading"><span className="eyebrow">SELECTED FILMS</span><span className="eyebrow">{String(videoProjects.length).padStart(2, "0")} PROJECTS</span></div>{videoProjects.map((project, i) => <Reveal key={project.slug}><VideoProjectCard project={project} index={i} /></Reveal>)}</section>
+    <section className="client-notes shell" aria-labelledby="client-notes-title">
+      <div className="film-section-heading"><span className="eyebrow">CLIENT NOTES</span><Reveal><h2 id="client-notes-title">The work lands<br />when the <em>story lands.</em></h2></Reveal></div>
+      <div className="client-notes-grid">{clientNotes.map((review) => <article key={review.name + review.location}><div><span>★★★★★</span><small>5.0 / 5</small></div><blockquote>“{review.quote}”</blockquote><footer><strong>{review.name}</strong><span>{review.location}</span>{review.note && <small>{review.note}</small>}</footer></article>)}</div>
+    </section>
   </>;
 }

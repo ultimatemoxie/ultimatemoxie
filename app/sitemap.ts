@@ -14,6 +14,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/contact`, lastModified, changeFrequency: "yearly", priority: 0.6 },
     { url: `${SITE_URL}/agentic-internet`, lastModified, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}/projects/mrs-g-growth-system`, lastModified, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${SITE_URL}/projects/dance-to-my-code`, lastModified, changeFrequency: "yearly", priority: 0.9 },
+    { url: `${SITE_URL}/projects/the-wrath-trilogy`, lastModified, changeFrequency: "yearly", priority: 0.9 },
   ];
 
   return pages.concat(serviceList.map((service) => ({
@@ -21,7 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified,
     changeFrequency: "monthly" as const,
     priority: 0.85,
-  })), videoProjects.map((project) => ({
+  })), videoProjects.filter((project) => !project.detailHref).map((project) => ({
     url: `${SITE_URL}/video/${project.slug}`,
     lastModified,
     changeFrequency: "yearly" as const,
