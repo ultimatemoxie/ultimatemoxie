@@ -42,7 +42,7 @@ export function SelectedWorkCard({ project, index }: { project: FeaturedProject;
           {project.status && <small className="featured-status"><i aria-hidden="true" />{project.status}</small>}
           {project.ctaLabel && <small className="featured-cta-label">{project.ctaLabel}</small>}
         </Link>
-        <Link href={project.href} aria-label={external ? "Visit Cues live product" : `View ${project.title}`} {...linkProps}><ArrowUpRight /></Link>
+        <Link href={project.href} aria-label={external ? `Visit ${project.title} live site` : `View ${project.title}`} {...linkProps}><ArrowUpRight /></Link>
       </div>
     </article>
   );

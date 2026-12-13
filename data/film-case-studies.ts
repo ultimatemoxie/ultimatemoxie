@@ -82,7 +82,7 @@ export const danceToMyCode: FilmCaseStudy = {
     rating: "5.0 / 5",
     client: "Client",
     location: "Canada",
-    note: "Ongoing collaboration",
+    note: "Reviewed on Fiverr as Abraham · Ongoing collaboration",
   },
 };
 

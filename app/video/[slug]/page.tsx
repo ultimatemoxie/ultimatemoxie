@@ -29,6 +29,7 @@ export default async function VideoProjectPage({ params }: ProjectPageProps) {
   const project = videoProjects[index];
   if (project.detailHref) redirect(project.detailHref);
   const nextProject = videoProjects[(index + 1) % videoProjects.length];
+  const nextHref = nextProject.detailHref ?? `/video/${nextProject.slug}`;
 
   return (
     <>
@@ -54,7 +55,7 @@ export default async function VideoProjectPage({ params }: ProjectPageProps) {
         </div>
         <div className="project-detail-nav">
           <Link className="text-link" href="/video"><ArrowLeft /> Back to AI Video Work</Link>
-          <Link className="next-project" href={`/video/${nextProject.slug}`}><span className="eyebrow">NEXT PROJECT</span><strong>{nextProject.title}</strong><ArrowRight /></Link>
+          <Link className="next-project" href={nextHref}><span className="eyebrow">NEXT PROJECT</span><strong>{nextProject.title}</strong><ArrowRight /></Link>
         </div>
       </section>
     </>

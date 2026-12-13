@@ -18,6 +18,8 @@ export type ServicePageData = {
   ctaLabel: string;
   related: ServiceSlug[];
   workType: "video" | "software" | "crm" | "creative";
+  briefOption?: string;
+  investmentTiers?: Array<{ name: string; price: string; turnaround: string; scope: string }>;
   capabilityDetails?: string[];
   bestFor?: string[];
   price?: string;
@@ -50,6 +52,12 @@ export const services: Record<ServiceSlug, ServicePageData> = {
     tools: ["Veo 3.1", "Kling", "Runway", "Midjourney", "ChatGPT", "ElevenLabs", "Suno", "CapCut"],
     cta: "Have a story, product or idea that needs a cinematic world?",
     ctaLabel: "Let’s build it",
+    briefOption: "AI Video Production",
+    investmentTiers: [
+      { name: "Launch Promo", price: "$250", turnaround: "48 hours", scope: "20–30s cinematic promo, 3 cutdowns, key visual & copy." },
+      { name: "Trailer / Spec Commercial", price: "From $450", turnaround: "5–7 days", scope: "Multi-scene narrative direction, voice, sound design & master edit." },
+      { name: "Series / Campaign Retainer", price: "Custom", turnaround: "Ongoing", scope: "Consistent character/world pipeline across multi-episode or ad drops." },
+    ],
     related: ["ai-content-creation", "ai-launch-pack"],
     workType: "video",
   },
@@ -72,6 +80,12 @@ export const services: Record<ServiceSlug, ServicePageData> = {
     tools: ["Next.js", "React", "TypeScript", "Supabase", "GitHub", "AI-assisted development"],
     cta: "Need a website, landing page or product interface built around a real business goal?",
     ctaLabel: "Let’s talk",
+    briefOption: "Website / Landing Page",
+    investmentTiers: [
+      { name: "Conversion Landing Page", price: "From $450", turnaround: "5–7 days", scope: "Responsive Next.js page, clear positioning, lead form & Vercel deployment." },
+      { name: "Multi-Page Business Site", price: "From $950", turnaround: "1–2 weeks", scope: "Full brand site, service/case-study architecture, SEO & analytics." },
+      { name: "SaaS / Web App MVP", price: "From $1,800", turnaround: "2–4 weeks", scope: "Auth, Supabase data layer, dashboards & custom workflows." },
+    ],
     related: ["crm-automation", "ai-content-creation"],
     workType: "software",
   },
@@ -94,6 +108,12 @@ export const services: Record<ServiceSlug, ServicePageData> = {
     tools: ["Next.js", "Supabase", "Gmail integrations", "APIs"],
     cta: "If your team is still doing the same repetitive task manually every day, there may be a better system.",
     ctaLabel: "Let’s map it",
+    briefOption: "CRM & Automation",
+    investmentTiers: [
+      { name: "Lead Capture & Follow-Up Flow", price: "From $500", turnaround: "5–7 days", scope: "Intake pipeline, automated notifications, status tracking & clean handoff." },
+      { name: "Custom Team CRM / Portal", price: "From $1,200", turnaround: "2–3 weeks", scope: "Next.js + Supabase pipeline, role views, Gmail/API sync & reporting." },
+      { name: "Growth Funnel & Analytics", price: "Custom", turnaround: "Scoped", scope: "Audience-to-offer routing, attribution & conversion diagnostics." },
+    ],
     related: ["web-development", "ai-content-creation"],
     workType: "crm",
   },
@@ -116,6 +136,12 @@ export const services: Record<ServiceSlug, ServicePageData> = {
     tools: ["Midjourney", "ChatGPT", "Veo 3.1", "Kling", "Canva", "CapCut"],
     cta: "Need a campaign, visual concept or content system that does not look like generic AI output?",
     ctaLabel: "Let’s build the direction first",
+    briefOption: "AI Video Production",
+    investmentTiers: [
+      { name: "Campaign Direction Kit", price: "From $250", turnaround: "3–4 days", scope: "Visual language, prompt system, 6–10 branded key visuals & guidelines." },
+      { name: "Launch Content Bundle", price: "$250", turnaround: "48 hours", scope: "Cinematic promo, 3 cutdowns, key visual & ready-to-post copy." },
+      { name: "Monthly Creative System", price: "Custom", turnaround: "Monthly", scope: "Ongoing visual direction, storyboards & campaign drops." },
+    ],
     related: ["ai-video-production", "ai-launch-pack"],
     workType: "creative",
   },
@@ -161,6 +187,7 @@ export const services: Record<ServiceSlug, ServicePageData> = {
     ctaNote: "48-hour turnaround begins after all required project materials and direction are received.",
     whatsappUrl: "https://wa.me/2347042652606?text=Hi%20Moxie%2C%20I%E2%80%99m%20interested%20in%20the%2048-Hour%20AI%20Launch%20Pack%20and%20I%E2%80%99d%20like%20to%20discuss%20my%20project.",
     related: ["ai-video-production", "ai-content-creation"],
+    briefOption: "48-Hour AI Launch Pack ($250)",
     workType: "video",
   },
 };
